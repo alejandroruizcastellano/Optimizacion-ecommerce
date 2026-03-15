@@ -1,0 +1,1180 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Informe Ejecutivo — Optimización eCommerce (CRO)</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #0C2340;
+            --blue: #1A56A0;
+            --lblue: #3B82C4;
+            --amber: #D97706;
+            --red: #B91C1C;
+            --orange: #C2610C;
+            --green: #166534;
+
+            --bg: #F0F2F5;
+            --surface: #FFFFFF;
+            --border: #D1D9E0;
+
+            --text: #111827;
+            --text2: #4B5563;
+            --text3: #9CA3AF;
+
+            --shadow: 0 1px 4px rgba(0, 0, 0, .08);
+        }
+
+        body {
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.65;
+        }
+
+        a {
+            color: var(--blue);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* ── COVER ── */
+        .cover {
+            background: linear-gradient(160deg, #071829 0%, #0C2340 55%, #1A3A6E 100%);
+            color: #fff;
+            padding: 72px 80px 56px;
+            border-bottom: 5px solid var(--amber);
+        }
+
+        .cover-badge {
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, .28);
+            background: rgba(255, 255, 255, .10);
+            color: rgba(255, 255, 255, .82);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2.6px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 2px;
+            margin-bottom: 26px;
+        }
+
+        .cover-title {
+            font-family: Georgia, serif;
+            font-size: 38px;
+            font-weight: 700;
+            line-height: 1.18;
+            max-width: 860px;
+            margin-bottom: 14px;
+        }
+
+        .cover-sub {
+            font-size: 16px;
+            color: rgba(255, 255, 255, .68);
+            max-width: 780px;
+            margin-bottom: 42px;
+            line-height: 1.55;
+        }
+
+        .cover-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px 28px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, .55);
+        }
+
+        .cover-meta span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border: 1px solid rgba(255, 255, 255, .14);
+            background: rgba(0, 0, 0, .08);
+            border-radius: 3px;
+        }
+
+        /* ── LAYOUT ── */
+        .wrap {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 52px 44px;
+        }
+
+        /* ── SECTION LABELS ── */
+        .sec-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--blue);
+            border-left: 3px solid var(--blue);
+            padding-left: 10px;
+            margin-bottom: 18px;
+        }
+
+        .sec-title {
+            font-family: Georgia, serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .sec-intro {
+            color: var(--text2);
+            margin-bottom: 26px;
+            max-width: 860px;
+            line-height: 1.75;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 52px 0;
+        }
+
+        /* ── KPI ROW ── */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .kpi {
+            background: var(--surface);
+            border-radius: 4px;
+            padding: 22px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-top: 3px solid var(--blue);
+        }
+
+        .kpi-val {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+
+        .kpi-lbl {
+            font-size: 11px;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        /* ── KEY MESSAGE ── */
+        .key-msg {
+            background: var(--navy);
+            color: #fff;
+            padding: 28px 36px;
+            border-radius: 4px;
+            margin-bottom: 22px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .key-msg::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: var(--amber);
+        }
+
+        .key-msg-tag {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 10px;
+        }
+
+        .key-msg-text {
+            font-family: Georgia, serif;
+            font-size: 17px;
+            line-height: 1.65;
+            color: #fff;
+            max-width: 940px;
+        }
+
+        /* ── CARDS ── */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 34px;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: 4px;
+            padding: 20px 18px;
+            border-top: 4px solid;
+            box-shadow: var(--shadow);
+            min-height: 170px;
+        }
+
+        .card.red {
+            border-top-color: var(--red);
+        }
+
+        .card.orange {
+            border-top-color: var(--orange);
+        }
+
+        .card.green {
+            border-top-color: var(--green);
+        }
+
+        .card.blue {
+            border-top-color: var(--blue);
+        }
+
+        .card-num {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--text3);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .card-title {
+            font-family: Georgia, serif;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .card-body {
+            font-size: 13px;
+            color: var(--text2);
+            line-height: 1.55;
+            margin-bottom: 10px;
+        }
+
+        .card-action {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--blue);
+        }
+
+        .card.red .card-action {
+            color: var(--red);
+        }
+
+        .card.orange .card-action {
+            color: var(--orange);
+        }
+
+        .card.green .card-action {
+            color: var(--green);
+        }
+
+        .card.blue .card-action {
+            color: var(--blue);
+        }
+
+        /* ── INSIGHT BLOCK ── */
+        .insight {
+            background: var(--surface);
+            border-radius: 6px;
+            padding: 30px 34px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .insight-hd {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+
+        .tag {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .3px;
+        }
+
+        .tag.red {
+            background: #FEF2F2;
+            color: var(--red);
+        }
+
+        .tag.orange {
+            background: #FFF7ED;
+            color: var(--orange);
+        }
+
+        .tag.green {
+            background: #F0FDF4;
+            color: var(--green);
+        }
+
+        .tag.blue {
+            background: #EFF6FF;
+            color: var(--blue);
+        }
+
+        .insight-title {
+            font-family: Georgia, serif;
+            font-size: 18.5px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 3px;
+            line-height: 1.3;
+        }
+
+        .insight-sub {
+            font-size: 13px;
+            color: var(--text2);
+        }
+
+        .insight-body {
+            color: var(--text);
+            line-height: 1.75;
+            margin-top: 10px;
+        }
+
+        .insight-body p {
+            margin-bottom: 10px;
+        }
+
+        .bullets {
+            list-style: none;
+            padding: 0;
+            margin: 8px 0 6px;
+        }
+
+        .bullets li {
+            padding: 7px 0 7px 20px;
+            position: relative;
+            border-bottom: 1px solid #F3F4F6;
+            color: var(--text2);
+            line-height: 1.55;
+        }
+
+        .bullets li:last-child {
+            border-bottom: none;
+        }
+
+        .bullets li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            color: var(--blue);
+            font-size: 11px;
+        }
+
+        /* ── CALLOUT ── */
+        .callout {
+            border-left: 4px solid;
+            padding: 12px 18px;
+            border-radius: 0 4px 4px 0;
+            margin: 14px 0;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .callout.blue {
+            border-color: var(--blue);
+            background: #EFF6FF;
+            color: #1E3A5F;
+        }
+
+        .callout.orange {
+            border-color: var(--orange);
+            background: #FFF7ED;
+            color: #7C2D12;
+        }
+
+        .callout.green {
+            border-color: var(--green);
+            background: #F0FDF4;
+            color: #14532D;
+        }
+
+        .callout.red {
+            border-color: var(--red);
+            background: #FEF2F2;
+            color: #7F1D1D;
+        }
+
+        /* ── TABLES ── */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        thead th {
+            background: var(--navy);
+            color: #fff;
+            padding: 11px 14px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+        }
+
+        tbody td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #E5E7EB;
+            vertical-align: top;
+            color: var(--text2);
+        }
+
+        tbody tr:nth-child(even) td {
+            background: #F9FAFB;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .t-strong {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        /* ── EXHIBITS ── */
+        .exhibit {
+            background: #F7F9FB;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 22px 26px;
+            margin: 14px 0;
+        }
+
+        .ex-label {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text3);
+            margin-bottom: 4px;
+        }
+
+        .ex-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .ex-caption {
+            font-size: 12px;
+            color: var(--text2);
+            font-style: italic;
+            margin-bottom: 14px;
+        }
+
+        figure {
+            margin: 0;
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 0, 0, .06);
+            background: #fff;
+        }
+
+        .ex-note {
+            font-size: 11px;
+            color: var(--text3);
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        .exhibit.inline {
+            margin-top: 16px;
+            margin-bottom: 0;
+        }
+
+        /* ── TOC (light) ── */
+        .toc {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 16px 18px;
+            box-shadow: var(--shadow);
+            margin-bottom: 26px;
+        }
+
+        .toc-title {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px 14px;
+            font-size: 13px;
+        }
+
+        .toc a {
+            color: var(--text2);
+        }
+
+        .toc a:hover {
+            color: var(--blue);
+        }
+
+        /* ── FOOTER ── */
+        .footer {
+            background: var(--navy);
+            color: rgba(255, 255, 255, .52);
+            padding: 18px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            margin-top: 64px;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 980px) {
+            .cover {
+                padding: 56px 22px 44px;
+            }
+
+            .wrap {
+                padding: 36px 16px;
+            }
+
+            .kpi-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .toc-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer {
+                padding: 18px 22px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .cover-title {
+                font-size: 30px;
+            }
+
+            .sec-title {
+                font-size: 22px;
+            }
+        }
+
+        /* ── PRINT ── */
+        @media print {
+            body {
+                background: #fff;
+            }
+
+            .wrap {
+                max-width: none;
+                padding: 18mm 14mm;
+            }
+
+            .cover {
+                padding: 18mm 14mm;
+            }
+
+            .kpi,
+            .card,
+            .insight,
+            .toc {
+                box-shadow: none;
+            }
+
+            a {
+                color: var(--text);
+                text-decoration: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══════════════════════  COVER  ═══════════════════════ -->
+    <div class="cover" id="top">
+        <div class="cover-badge">Informe Ejecutivo · CRO</div>
+        <div class="cover-title">Optimización eCommerce: Insights de negocio y plan de acción CRO</div>
+        <div class="cover-sub">
+            Diagnóstico end‑to‑end del funnel (visualización → carrito → compra) y de la base de clientes
+            para priorizar iniciativas con impacto en conversión, ticket y recurrencia.
+        </div>
+        <div class="cover-meta">
+            <span><strong>Período</strong> · Oct 2019 – Feb 2020 (5 meses)</span>
+            <span><strong>Enfoque</strong> · Conversión + Retención + Catálogo</span>
+            <span><strong>Salida</strong> · 8 insights + 12 iniciativas accionables</span>
+        </div>
+    </div>
+
+    <div class="wrap">
+
+        <!-- ═══════════════════════  KPI ROW  ═══════════════════════ -->
+        <div class="kpi-row" aria-label="KPIs baseline">
+            <div class="kpi">
+                <div class="kpi-val">59,75%</div>
+                <div class="kpi-lbl">Carrito / Visualizaciones</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-val">22,20%</div>
+                <div class="kpi-lbl">Compra / Carrito</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-val">~10%</div>
+                <div class="kpi-lbl">Retención (mes +1)</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-val">~42€</div>
+                <div class="kpi-lbl">LTV mediano (4 meses)</div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════  TOC  ═══════════════════════ -->
+        <div class="toc" role="navigation" aria-label="Tabla de contenidos">
+            <div class="toc-title">Contenido</div>
+            <div class="toc-grid">
+                <a href="#exec">1) Executive Summary</a>
+                <a href="#insights">2) Insights funcionales / analíticos</a>
+                <a href="#plan">3) Plan de Acción CRO</a>
+                <a href="#impacto">4) Impacto esperado</a>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════  EXECUTIVE SUMMARY  ═══════════════════════ -->
+        <div class="sec-label" id="exec">Executive Summary</div>
+
+        <div class="key-msg">
+            <div class="key-msg-tag">Mensaje clave</div>
+            <div class="key-msg-text">
+                El negocio muestra una <strong>tendencia plana</strong> y concentra gran parte de su demanda en
+                <strong>ventanas muy específicas</strong>
+                (horas punta y Black Friday). La mayor oportunidad no está en generar “más visitas” sin foco,
+                sino en <strong>convertir mejor el carrito en compra</strong> y en <strong>duplicar la
+                    recurrencia</strong> (hoy ~10%).
+                Recomendación: <span style="color:var(--amber); font-weight:700;">re‑asignar inversión y ejecución al
+                    20% de momentos que explican el 80% del valor,
+                    reducir fricción en checkout y activar un motor de repetición (CRM + recomendación).</span>
+            </div>
+        </div>
+
+        <div class="cards" aria-label="Hallazgos ejecutivos">
+            <div class="card red">
+                <div class="card-num">HALLAZGO 01</div>
+                <div class="card-title">El cuello de botella está en el checkout</div>
+                <div class="card-body">
+                    Aunque el 59,75% de las visualizaciones llegan a carrito, solo el 22,20% termina en compra
+                    (≈78% de carritos sin compra).
+                </div>
+                <div class="card-action">→ Prioridad: reducción de abandono y fricción</div>
+            </div>
+
+            <div class="card orange">
+                <div class="card-num">HALLAZGO 02</div>
+                <div class="card-title">La estacionalidad se “come” la Navidad</div>
+                <div class="card-body">
+                    La demanda navideña se concentra en Black Friday. Fuera de esa semana, el patrón es plano
+                    (sin picos relevantes en Navidad/Reyes/San Valentín).
+                </div>
+                <div class="card-action">→ Re‑asignar presupuesto a BF (y al fin de semana previo)</div>
+            </div>
+
+            <div class="card green">
+                <div class="card-num">HALLAZGO 03</div>
+                <div class="card-title">Retención extremadamente baja</div>
+                <div class="card-body">
+                    ~90% de los clientes nuevos no repiten. A igualdad de adquisición,
+                    aumentar retención de 10%→20% tiene un impacto estructural en compras recurrentes.
+                </div>
+                <div class="card-action">→ Activar CRM post‑compra y programas de fidelización</div>
+            </div>
+
+            <div class="card blue">
+                <div class="card-num">HALLAZGO 04</div>
+                <div class="card-title">Catálogo sobredimensionado y poco eficiente</div>
+                <div class="card-body">
+                    ~50% del catálogo no vende en 5 meses. Hay productos muy vistos pero poco comprados,
+                    y alta sensibilidad al precio en tramos bajos.
+                </div>
+                <div class="card-action">→ Racionalizar catálogo + optimizar fichas/precio</div>
+            </div>
+        </div>
+
+        <div class="callout blue">
+            <strong>Decisiones a tomar (stakeholders):</strong>
+            (1) aprobar re‑asignación de presupuesto a horas punta + BF, (2) priorizar backlog de checkout (experiencia
+            y pricing/fees),
+            (3) lanzar CRM de retención con personalización (incl. recomendador), (4) gobernanza del catálogo (high/low
+            performers).
+        </div>
+
+        <hr class="divider" />
+
+        <!-- ═══════════════════════  INSIGHTS  ═══════════════════════ -->
+        <div class="sec-label" id="insights">Insights funcionales / analíticos</div>
+        <h2 class="sec-title">8 insights accionables, conectados a impacto de negocio</h2>
+        <p class="sec-intro">
+            Cada insight responde a: <strong>qué ocurre</strong>, <strong>por qué ocurre</strong> (a alto nivel),
+            <strong>impacto</strong> y <strong>recomendación</strong>. La evidencia cuantitativa se muestra a
+            continuación de cada insight.
+        </p>
+
+        <!-- INSIGHT 0 (baseline / funnel) -->
+        <div class="insight">
+            <div class="insight-hd">
+                <div class="tag blue">0</div>
+                <div>
+                    <div class="insight-title">Baseline del funnel: mucho valor “se cae” tras el carrito</div>
+                    <div class="insight-sub">Punto de partida operativo para medir impacto de CRO</div>
+                </div>
+            </div>
+            <div class="insight-body">
+                <p><strong>Qué está ocurriendo.</strong> El funnel muestra buena progresión hasta carrito (~60%), pero
+                    una fuerte caída en compra (~22% sobre carrito).</p>
+                <p><strong>Por qué (alto nivel).</strong> Esto suele explicarse por combinación de fricciones:
+                    gastos/tiempos inesperados, falta de confianza (devoluciones/pagos),
+                    comparación de precios, y una propuesta de valor insuficiente en el momento de decisión.</p>
+                <ul class="bullets">
+                    <li><span class="t-strong">Impacto:</span> el mayor upside está en el tramo de mayor valor
+                        (checkout), no en “más tráfico” sin foco.</li>
+                    <li><span class="t-strong">Recomendación:</span> priorizar iniciativas que reduzcan abandono y
+                        aumenten intención (mensajes, oferta, UX y retargeting).</li>
+                </ul>
+
+                <div class="exhibit inline" aria-label="Evidencia Insight 0">
+                    <div class="ex-label">Evidencia</div>
+                    <div class="ex-title">Funnel de conversión y baseline por sesión</div>
+                    <div class="ex-caption">Lectura: la mayor caída sucede tras carrito; baseline operativo por sesión
+                        para medir uplift de CRO.</div>
+                    <figure>
+                        <img alt="Funnel de conversión" src="Media/0_Funel%20de%20conversion.png" />
+                    </figure>
+                    <div style="height:12px"></div>
+                    <figure>
+                        <img alt="Media de productos por sesión"
+                            src="Media/1.%20Media%20productos%20por%20sesion.png" />
+                    </figure>
+                </div>
+            </div>
+        </div>
+
+        <!-- INSIGHT 1 -->
+        <div class="insight">
+            <div class="insight-hd">
+                <div class="tag green">1</div>
+                <div>
+                    <div class="insight-title">Franjas horarias óptimas: 09:00–13:00 y 18:00–20:00 concentran actividad
+                        y conversión</div>
+                    <div class="insight-sub">Optimización táctica de inversión y ejecución comercial por hora</div>
+                </div>
+            </div>
+            <div class="insight-body">
+                <p><strong>Qué está ocurriendo.</strong> Las métricas de interacción y conversión se maximizan en dos
+                    ventanas claras (mañana y tarde‑noche).</p>
+                <p><strong>Por qué (alto nivel).</strong> Corresponde a hábitos de navegación (descanso/fin de jornada)
+                    y a mayor disposición a completar compra en horas de mayor foco.</p>
+                <ul class="bullets">
+                    <li><span class="t-strong">Impacto:</span> mejor ROAS/CPA al concentrar presupuesto y presión
+                        comercial cuando la propensión a compra es mayor.</li>
+                    <li><span class="t-strong">Recomendación:</span> day‑parting en paid + refuerzo de retargeting +
+                        activaciones onsite (banners/ofertas) en ventanas óptimas.</li>
+                </ul>
+
+                <div class="exhibit inline" aria-label="Evidencia Insight 1">
+                    <div class="ex-label">Evidencia</div>
+                    <div class="ex-title">Actividad y ratio compras/visitas por hora (franjas óptimas)</div>
+                    <div class="ex-caption">Lectura: ventanas 09:00–13:00 y 18:00–20:00 maximizan actividad y conversión
+                        relativa.</div>
+                    <figure>
+                        <img alt="Franjas horarias" src="Media/2.%20Franjas%20horarias.png" />
+                    </figure>
+                </div>
+            </div>
+        </div>
+
+        <!-- INSIGHT 2 -->
+        <div class="insight">
+            <div class="insight-hd">
+                <div class="tag orange">2</div>
+                <div>
+                    <div class="insight-title">Black Friday absorbe la demanda estacional (Navidad/Reyes/San Valentín no
+                        generan picos)</div>
+                    <div class="insight-sub">Re‑asignación de presupuesto y calendario promocional</div>
+                </div>
+            </div>
+            <div class="insight-body">
+                <p><strong>Qué está ocurriendo.</strong> La serie temporal es plana salvo el pico de Black Friday; no
+                    aparecen picos comparables en fechas posteriores.</p>
+                <p><strong>Por qué (alto nivel).</strong> El cliente adelanta compras a la ventana de máxima percepción
+                    de descuento (BF), “canibalizando” el resto del período.</p>
+                <ul class="bullets">
+                    <li><span class="t-strong">Impacto:</span> invertir fuerte fuera de BF tiende a tener retornos
+                        decrecientes (misma demanda, más coste).</li>
+                    <li><span class="t-strong">Recomendación:</span> concentrar inversión navideña en BF y diseñar un
+                        plan post‑BF basado en retención/CRM (no en descuentos masivos).</li>
+                </ul>
+
+                <div class="exhibit inline" aria-label="Evidencia Insight 2">
+                    <div class="ex-label">Evidencia</div>
+                    <div class="ex-title">Evolución de eventos: pico BF y post‑BF plano</div>
+                    <div class="ex-caption">Lectura: el pico BF domina; el cliente adelanta compras y el resto del
+                        período no compensa con picos estacionales.</div>
+                    <figure>
+                        <img alt="Evolución semanal de eventos"
+                            src="Media/3.%20Evolucion%20semanal%20de%20eventos.png" />
+                    </figure>
+                    <div style="height:12px"></div>
+                    <figure>
+                        <img alt="Actividad post Black Friday" src="Media/4.%20Actividad%20post%20BF.png" />
+                    </figure>
+                </div>
+            </div>
+        </div>
+
+        <!-- INSIGHT 3 -->
+        <div class="insight">
+            <div class="insight-hd">
+                <div class="tag orange">3</div>
+                <div>
+                    <div class="insight-title">El domingo previo a Black Friday es el día crítico (12:00–20:00)</div>
+                    <div class="insight-sub">Momento de máxima captura de demanda</div>
+                </div>
+            </div>
+            <div class="insight-body">
+                <p><strong>Qué está ocurriendo.</strong> El mayor volumen de compras se concentra el domingo previo al
+                    BF, especialmente entre 12:00 y 20:00.</p>
+                <p><strong>Por qué (alto nivel).</strong> El cliente anticipa la compra para evitar roturas de stock y
+                    aprovechar el “arranque” de campañas y comunicaciones.</p>
+                <ul class="bullets">
+                    <li><span class="t-strong">Impacto:</span> el timing de la “mejor oferta” cambia el mix de compras;
+                        llegar tarde reduce captación incremental.</li>
+                    <li><span class="t-strong">Recomendación:</span> lanzar las ofertas principales el fin de semana
+                        previo y asegurar stock/logística y performance del sitio.</li>
+                </ul>
+
+                <div class="exhibit inline" aria-label="Evidencia Insight 3">
+                    <div class="ex-label">Evidencia</div>
+                    <div class="ex-title">Compras por hora y día (semana BF): domingo previo como momento crítico</div>
+                    <div class="ex-caption">Lectura: el domingo previo (12:00–20:00) concentra el máximo volumen de
+                        compras.</div>
+                    <figure>
+                        <img alt="Compras semana Black Friday" src="Media/5.%20Compras%20semana%20BF.png" />
+                    </figure>
+                </div>
+            </div>
+        </div>
+
+        <!-- INSIGHT 4 -->
+        <div class="insight">
+            <div class="insight-hd">
+                <div class="tag red">4</div>
+                <div>
+                    <div class="insight-title">La mayoría de clientes compra una sola vez (recorrido enorme en
+                        recurrencia)</div>
+                    <div class="insight-sub">El problema no es solo convertir: es conseguir que vuelvan</div>
+                </div>
+            </div>
+            <div class="insight-body">
+                <p><strong>Qué está ocurriendo.</strong> La distribución de frecuencia muestra concentración en 1 compra
+                    por cliente.</p>
+                <p><strong>Por qué (alto nivel).</strong> Falta de estímulos post‑compra (CRM), poca personalización y
+                    ausencia de mecanismos de fidelización/beneficio recurrente.</p>
+                <ul class="bullets">
+                    <li><span class="t-strong">Impacto:</span> LTV limitado y dependencia alta de adquisición; el CPA
+                        máximo admisible se estrecha.</li>
+                    <li><span class="t-strong">Recomendación:</span> journeys post‑compra (welcome/upsell/recompra),
+                        newsletters con personalización, reactivación por segmentos.</li>
+                </ul>
+
+                <div class="exhibit inline" aria-label="Evidencia Insight 4">
+                    <div class="ex-label">Evidencia</div>
+                    <div class="ex-title">Distribución del número de compras por cliente</div>
+                    <div class="ex-caption">Lectura: la base está dominada por clientes de una sola compra.</div>
+                    <figure>
+                        <img alt="Distribución número de compras por cliente"
+                            src="Media/6.%20Distribucion%20numero%20de%20compras%20por%20cliente.png" />
+                    </figure>
+                </div>
+            </div>
+        </div>
+
+        <!-- INSIGHT 5 -->
+        <div class="insight">
+            <div class="insight-hd">
+                <div class="tag green">5</div>
+                <div>
+                    <div class="insight-title">La compra mediana incluye 5 productos; existe un segmento de alto valor
+                        (posibles revendedores)</div>
+                    <div class="insight-sub">Palanca directa de ticket medio y estrategia “pro”</div>
+                </div>
+            </div>
+            <div class="insight-body">
+                <p><strong>Qué está ocurriendo.</strong> Mediana de 5 productos por compra; el 25% supera 10. Aparecen
+                    outliers de gasto muy alto.</p>
+                <p><strong>Por qué (alto nivel).</strong> Hay margen en venta cruzada/bundles y también un sub‑segmento
+                    con compras tipo “abastecimiento” (B2B light).</p>
+                <ul class="bullets">
+                    <li><span class="t-strong">Impacto:</span> elevar ticket medio tiene efecto multiplicador sobre
+                        margen sin aumentar necesariamente tráfico.</li>
+                    <li><span class="t-strong">Recomendación:</span> recomendaciones en tiempo real + packs + umbrales
+                        (envío/beneficios) + trato diferenciado a clientes “pro”.</li>
+                </ul>
+
+                <div class="exhibit inline" aria-label="Evidencia Insight 5">
+                    <div class="ex-label">Evidencia</div>
+                    <div class="ex-title">Productos por compra y clientes de alto valor</div>
+                    <div class="ex-caption">Lectura: mediana 5; existe un segmento que compra mucho (o compra mucho en
+                        una sola operación).</div>
+                    <figure>
+                        <img alt="Productos por compra y top clientes"
+                            src="Media/7.%20Productos%20por%20compra%20y%20top%20clientes.png" />
+                    </figure>
+                </div>
+            </div>
+        </div>
+
+        <!-- INSIGHT 6 -->
+        <div class="insight">
+            <div class="insight-hd">
+                <div class="tag red">6</div>
+                <div>
+                    <div class="insight-title">Cohortes: ~90% de nuevos clientes no repite en meses posteriores</div>
+                    <div class="insight-sub">La retención es la palanca estructural de crecimiento</div>
+                </div>
+            </div>
+            <div class="insight-body">
+                <p><strong>Qué está ocurriendo.</strong> La retención cae a ~10% en el mes +1 y sigue descendiendo.</p>
+                <p><strong>Por qué (alto nivel).</strong> Sin hábitos de recompra ni relación continua
+                    (contenido/beneficios), el cliente se comporta como “one‑off”.</p>
+                <ul class="bullets">
+                    <li><span class="t-strong">Impacto:</span> subir retención 10%→20% duplicaría el volumen de compras
+                        recurrentes (manteniendo adquisición).</li>
+                    <li><span class="t-strong">Recomendación:</span> estrategia CRM por etapas (post‑compra,
+                        replenishment, reactivación) y personalización por historial.</li>
+                </ul>
+
+                <div class="exhibit inline" aria-label="Evidencia Insight 6">
+                    <div class="ex-label">Evidencia</div>
+                    <div class="ex-title">Análisis de cohortes: retención de clientes nuevos</div>
+                    <div class="ex-caption">Lectura: ~10% repite al mes siguiente; descenso posterior.</div>
+                    <figure>
+                        <img alt="Análisis de cohortes" src="Media/8.%20Analisis%20de%20cohortes.png" />
+                    </figure>
+                </div>
+            </div>
+        </div>
+
+        <!-- INSIGHT 7 -->
+        <div class="insight">
+            <div class="insight-hd">
+                <div class="tag blue">7</div>
+                <div>
+                    <div class="insight-title">LTV mediano ~42€ (4 meses): define el CPA máximo y la ventaja competitiva
+                    </div>
+                    <div class="insight-sub">Gobernar adquisición con economics reales</div>
+                </div>
+            </div>
+            <div class="insight-body">
+                <p><strong>Qué está ocurriendo.</strong> El gasto por cliente es asimétrico; el valor típico (mediana)
+                    ronda 42€ en 4 meses.</p>
+                <p><strong>Por qué (alto nivel).</strong> La mezcla de one‑off + pocos heavy buyers crea una
+                    distribución de cola larga, donde retención y cross‑sell cambian el economics.</p>
+                <ul class="bullets">
+                    <li><span class="t-strong">Impacto:</span> CRO y retención elevan LTV ⇒ permiten un CPA mayor ⇒
+                        escalar adquisición con menor riesgo.</li>
+                    <li><span class="t-strong">Recomendación:</span> fijar CPA objetivo por margen y LTV; revisar
+                        targets cuando las iniciativas eleven ticket/retención.</li>
+                </ul>
+
+                <div class="exhibit inline" aria-label="Evidencia Insight 7">
+                    <div class="ex-label">Evidencia</div>
+                    <div class="ex-title">Distribución del gasto total por cliente (LTV a 4 meses)</div>
+                    <div class="ex-caption">Lectura: distribución asimétrica; el LTV típico (mediana) sirve para
+                        gobernar el CPA máximo.</div>
+                    <figure>
+                        <img alt="LTV medio" src="Media/9.%20LVT%20medio.png" />
+                    </figure>
+                </div>
+            </div>
+        </div>
+
+        <!-- INSIGHT 8 -->
+        <div class="insight">
+            <div class="insight-hd">
+                <div class="tag orange">8</div>
+                <div>
+                    <div class="insight-title">~50% del catálogo no vende y existe sensibilidad al precio</div>
+                    <div class="insight-sub">Eficiencia de catálogo = eficiencia de conversión</div>
+                </div>
+            </div>
+            <div class="insight-body">
+                <p><strong>Qué está ocurriendo.</strong> Una parte sustancial del catálogo no registra ventas; además
+                    hay productos muy vistos con pocas compras.</p>
+                <p><strong>Por qué (alto nivel).</strong> Catálogo “ruidoso” reduce discoverability y diluye tráfico;
+                    problemas de precio/valor percibido y de contenido en fichas.</p>
+                <ul class="bullets">
+                    <li><span class="t-strong">Impacto:</span> mejora simultánea de conversión (menos fricción de
+                        elección) y de margen (foco en productos ganadores).</li>
+                    <li><span class="t-strong">Recomendación:</span> gobernanza: eliminar/despriorizar no‑sellers,
+                        optimizar fichas de “muy vistos/poco comprados”, estrategia de precios.</li>
+                </ul>
+
+                <div class="exhibit inline" aria-label="Evidencia Insight 8">
+                    <div class="ex-label">Evidencia</div>
+                    <div class="ex-title">Catálogo: no‑sellers y productos muy vistos pero poco comprados</div>
+                    <div class="ex-caption">Lectura: ~50% del catálogo no vende; oportunidad en optimizar precio/valor y
+                        fichas de productos “muy vistos, poco comprados”.</div>
+                    <figure>
+                        <img alt="Análisis catálogo de productos"
+                            src="Media/10.%20Analisis%20catalogo%20de%20productos.png" />
+                    </figure>
+                    <div style="height:12px"></div>
+                    <figure>
+                        <img alt="Visualizaciones vs compras" src="Media/11.%20Visualizaciones%20vs%20compras.png" />
+                    </figure>
+                </div>
+            </div>
+        </div>
+
+        <div class="callout green">
+            <strong>Plan de acción:</strong> las 12 iniciativas CRO propuestas se estructuran en 5 palancas
+            (visualizaciones, conversión, venta cruzada, frecuencia y fidelización).
+            Ver <a href="#plan">Plan de Acción CRO</a> y <a href="#impacto">Impacto esperado</a>.
+        </div>
+
+        <hr class="divider" />
+
+        <!-- ═══════════════════════  PLAN  ═══════════════════════ -->
+        <div class="sec-label" id="plan">Plan de Acción CRO</div>
+        <h2 class="sec-title">Plan de Acción CRO — 12 iniciativas en 5 palancas (visual)</h2>
+        <p class="sec-intro">
+            Lectura: priorización por palancas (tráfico cualificado, conversión, cross‑sell, frecuencia y fidelización).
+        </p>
+        <div class="exhibit" aria-label="Plan de Acción CRO">
+            <figure>
+                <img alt="Plan de acción" src="Media/12.%20Plan%20de%20accion.png" />
+            </figure>
+        </div>
+
+        <div style="height:10px"></div>
+
+        <!-- ═══════════════════════  IMPACTO  ═══════════════════════ -->
+        <div class="sec-label" id="impacto">Impacto esperado</div>
+        <h2 class="sec-title">Impacto esperado (dirección de mejora)</h2>
+        <p class="sec-intro">
+            Lectura: las iniciativas se orientan a mover las métricas baseline en tráfico cualificado, conversión,
+            ticket, frecuencia y LTV.
+        </p>
+        <div class="exhibit" aria-label="Impacto esperado">
+            <table aria-label="Impacto esperado">
+                <thead>
+                    <tr>
+                        <th>Eje de mejora</th>
+                        <th>Métrica actual</th>
+                        <th>Objetivo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="t-strong">Tráfico cualificado</td>
+                        <td>Plano</td>
+                        <td>Incrementar en franjas y momentos óptimos</td>
+                    </tr>
+                    <tr>
+                        <td class="t-strong">Conversión carrito → compra</td>
+                        <td>22%</td>
+                        <td>Incrementar reduciendo abandono y fricción</td>
+                    </tr>
+                    <tr>
+                        <td class="t-strong">Ticket medio</td>
+                        <td>5 (mediana)</td>
+                        <td>Incrementar con recomendación y cross‑sell</td>
+                    </tr>
+                    <tr>
+                        <td class="t-strong">Frecuencia de compra</td>
+                        <td>&gt;90% solo compra 1 vez</td>
+                        <td>Reducir tasa de una sola compra</td>
+                    </tr>
+                    <tr>
+                        <td class="t-strong">LTV</td>
+                        <td>42€</td>
+                        <td>Incrementar para ampliar CPA admisible</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="ex-note">Este cuadro se usa como marco de seguimiento (antes/después) por iniciativa.</div>
+        </div>
+
+        <div class="callout blue">
+            <strong>Cómo usar este informe:</strong> tomar decisiones de reasignación (timing + BF), priorizar el
+            backlog de checkout, lanzar CRM de repetición,
+            y establecer un tablero de seguimiento con las métricas baseline.
+            <a href="#top" style="font-weight:800;">Volver arriba</a>.
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <div>Informe ejecutivo — Optimización eCommerce (CRO) · Oct 2019–Feb 2020</div>
+        <div>Generado a partir de análisis transaccional y customer journey · Uso interno</div>
+    </div>
+</body>
+
+</html>
